@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Industrial Equipment Procurement | Flanges, Fittings, Safety Equipment | ecoASSET{% endblock %}
+{% block meta_description %}Sourcing of flanges, pipe fittings, coatings, polymers, firefighting and safety-critical equipment that meet industry standards.{% endblock %}
+{% block page_banner_title %}Procurement{% endblock %}
+{% block page_banner_parent %}<span>/</span><a href="{% url 'services' %}">Services</a>{% endblock %}
+{% block page_banner_breadcrumb %}Procurement{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-layout">
+        <article class="detail-main">
+            <p>
+                We excel at getting the right equipment and tools that meet
+                industry standards and your project goals. Because our engineers
+                understand how these items are used, we help you buy what is fit
+                for purpose, not just what is available.
+            </p>
+            <img
+                class="detail-image"
+                src="{% static 'images/07_procurement.webp' %}"
+                alt="Shelving and stock in a distribution warehouse"
+                loading="lazy"
+            />
+            <section class="detail-group">
+                <h2>What we source</h2>
+                <ul>
+                    <li>Flanges</li>
+                    <li>Pipe fittings</li>
+                    <li>Consumables</li>
+                    <li>Coatings and polymers</li>
+                    <li>Firefighting equipment</li>
+                    <li>Safety-critical equipment and tools, and more</li>
+                </ul>
+            </section>
+            {% include "core/partials/why-ecoasset.html" %}
+        </article>
+        {% include "core/partials/detail-sidebar.html" %}
+    </div>
+</section>
+{% endblock %}

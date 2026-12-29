@@ -1,0 +1,80 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}QHSE &amp; ESG Services: HAZOP, Audits, Sustainability Reporting | ecoASSET{% endblock %}
+{% block meta_description %}Risk assessments, HAZOP and LOPA, ISO audits, QHSE training and sustainability reporting aligned to GRI, ESRS, IFRS S1/S2 and CSRD.{% endblock %}
+{% block page_banner_title %}QHSE and ESG Services{% endblock %}
+{% block page_banner_parent %}<span>/</span><a href="{% url 'services' %}">Services</a>{% endblock %}
+{% block page_banner_breadcrumb %}QHSE and ESG Services{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-layout">
+        <article class="detail-main">
+            <p>
+                We excel at cutting-edge QHSE and ESG solutions that build
+                trust, transparency and relevance. Our senior QHSE and ESG
+                professionals help you manage risk, prove compliance and report
+                your sustainability performance credibly.
+            </p>
+            <img
+                class="detail-image"
+                src="{% static 'images/06_qhse_esg.webp' %}"
+                alt="Wind turbines and solar panels in a rural landscape"
+                loading="lazy"
+            />
+
+            <section class="detail-group">
+                <h2>Training</h2>
+                <ul>
+                    <li>Bespoke QHSE and ESG training</li>
+                </ul>
+            </section>
+            <section class="detail-group">
+                <h2>ESG Reporting</h2>
+                <ul>
+                    <li>
+                        Sustainability reporting with specific focus on GRI,
+                        ESRS, IFRS S1 and S2, and CSRD standards
+                    </li>
+                </ul>
+            </section>
+            <section class="detail-group">
+                <h2>Risk Management</h2>
+                <ul>
+                    <li>Fire and explosion risk assessment</li>
+                    <li>
+                        Failure mode and effect analysis for critical assets
+                    </li>
+                    <li>Environmental risk and impact assessment</li>
+                    <li>
+                        Life-cycle impact analysis of products and processes
+                    </li>
+                    <li>
+                        HAZOP studies and LOPA for new, modified and existing
+                        process installations
+                    </li>
+                </ul>
+            </section>
+            <section class="detail-group">
+                <h2>Management Systems and Audit</h2>
+                <ul>
+                    <li>
+                        Management system audits (for example ISO and ESG
+                        standards)
+                    </li>
+                    <li>
+                        Hazardous area classification assessment and audit (ATEX
+                        and others)
+                    </li>
+                    <li>Safety-critical equipment management systems</li>
+                    <li>
+                        Management system documentation (for example ISO and ESG
+                        standards)
+                    </li>
+                </ul>
+            </section>
+            {% include "core/partials/why-ecoasset.html" %}
+        </article>
+        {% include "core/partials/detail-sidebar.html" %}
+    </div>
+</section>
+{% endblock %}

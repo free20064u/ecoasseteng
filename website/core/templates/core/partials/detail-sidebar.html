@@ -1,0 +1,38 @@
+ <aside class="detail-sidebar" aria-label="Service information">
+            <div class="side-card">
+                <h2>Our Services</h2>
+                <nav class="side-links" aria-label="All services">
+                    <a href="{% url 'asset_integrity' %}"{% if request.resolver_match.url_name == 'asset_integrity' %} class="is-active" aria-current="page"{% endif %}>Asset Integrity</a>
+                    <a href="{% url 'mechanical_electrical' %}"{% if request.resolver_match.url_name == 'mechanical_electrical' %} class="is-active" aria-current="page"{% endif %}
+                        >Mechanical Engineering</a
+                    >
+                    <a href="{% url 'instrumentation_automation' %}"{% if request.resolver_match.url_name == 'instrumentation_automation' %} class="is-active" aria-current="page"{% endif %}
+                        >Electrical Engineering and Instrumentation</a
+                    >
+                    <a href="{% url 'qhse_esg' %}"{% if request.resolver_match.url_name == 'qhse_esg' %} class="is-active" aria-current="page"{% endif %}>QHSE and ESG Services</a>
+                    <a href="{% url 'remediation' %}"{% if request.resolver_match.url_name == 'remediation' %} class="is-active" aria-current="page"{% endif %}>Remediation Solutions</a>
+                    <a href="{% url 'procurement' %}"{% if request.resolver_match.url_name == 'procurement' %} class="is-active" aria-current="page"{% endif %}>Procurement</a>
+                </nav>
+            </div>
+            {% comment %} <div class="side-card">
+                <h2>Request a Quote</h2>
+                <p>
+                    Tell us about your project and our engineers will get back
+                    to you.
+                </p>
+                <a
+                    class="button button-green"
+                    href="{% url 'request_a_quote' %}"
+                    >Get a Quote</a
+                >
+            </div> {% endcomment %}
+            <div class="side-card">
+                <h2>Contact</h2>
+                <p>
+                    <a href="tel:+233505702230">+233 50 570 2230</a><br />
+                    <a href="mailto:info@ecoasseteng.com"
+                        >info@ecoasseteng.com</a
+                    >
+                </p>
+            </div>
+        </aside>

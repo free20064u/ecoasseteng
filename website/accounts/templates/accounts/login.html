@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+
+{% block title %}Login | ecoASSET Engineering{% endblock %}
+{% block meta_description %}Sign in to your ecoASSET Engineering account.{% endblock %}
+{% block page_banner %}{% endblock %}
+{% block content %}
+<style>
+    .login-form .field input,
+    .login-form .field select,
+    .login-form .field textarea {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 24rem;
+    }
+
+    .account-layout {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60vh;
+    }
+
+    .account-card {
+        margin: 0 auto;
+    }
+</style>
+<section class="section section-soft account-section">
+    <div class="container account-layout">
+        <div class="account-card">
+            <p class="eyebrow">Welcome back</p>
+            <h1>Sign in</h1>
+            <p>Use your email address and password to access your account.</p>
+            <form class="account-form login-form" method="post">
+                {% csrf_token %}
+                {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+                {% for field in form %}
+                    <div class="field">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}{{ field.errors }}{% endif %}
+                    </div>
+                {% endfor %}
+                <div class="account-actions">
+                    <button class="button button-green" type="submit">Sign in</button>
+                    <a class="account-link" href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+                </div>
+            </form>
+            <p>New to ecoASSET? <a class="account-link" href="{% url 'accounts:signup' %}">Create an account</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

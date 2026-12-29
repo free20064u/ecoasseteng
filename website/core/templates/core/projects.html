@@ -1,0 +1,69 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Projects &amp; Case Studies | ecoASSET Engineering{% endblock %}
+{% block meta_description %}See how ecoASSET Engineering has helped clients solve inspection, integrity, compliance and sustainability challenges.{% endblock %}
+{% block page_banner_title %}Our Work{% endblock %}
+{% block page_banner_breadcrumb %}Our Work{% endblock %}
+{% block content %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Projects and case studies</p>
+            <h2>Project experience across critical operations</h2>
+            <span class="heading-rule"></span>
+            <p>
+                Our work speaks for itself. Here is a selection of the
+                challenges we have helped clients solve.
+            </p>
+        </div>
+
+        <div class="project-focus-grid">
+            <article class="project-focus-card">
+                <img
+                    src="{% static 'images/02_asset_integrity.webp' %}"
+                    alt="Industrial piping and valves"
+                    loading="lazy"
+                />
+                <div>
+                    <p class="eyebrow">Asset reliability</p>
+                    <h3>Inspection and integrity</h3>
+                    <p>Supporting safer operation through inspection, corrosion control and asset integrity management.</p>
+                </div>
+            </article>
+            <article class="project-focus-card">
+                <img
+                    src="{% static 'images/06_qhse_esg.webp' %}"
+                    alt="Wind turbines and solar panels"
+                    loading="lazy"
+                />
+                <div>
+                    <p class="eyebrow">Compliance and sustainability</p>
+                    <h3>QHSE and ESG</h3>
+                    <p>Helping organisations strengthen systems, manage risk and communicate sustainability performance.</p>
+                </div>
+            </article>
+            <article class="project-focus-card">
+                <img
+                    src="{% static 'images/12_engineering_team.webp' %}"
+                    alt="Engineering team collaborating on an industrial project"
+                    loading="lazy"
+                />
+                <div>
+                    <p class="eyebrow">Engineering delivery</p>
+                    <h3>Integrated project support</h3>
+                    <p>Connecting engineering expertise, procurement and project management around client requirements.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="project-status">
+            <span class="round-icon" aria-hidden="true">✳</span>
+            <div>
+                <h2>Detailed project stories are being prepared</h2>
+                <p>Speak with our engineering team for information relevant to your asset or project.</p>
+            </div>
+            <a class="button button-green" href="{% url 'contact' %}">Contact Our Team</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Electrical Engineering &amp; Instrumentation | ecoASSET Engineering{% endblock %}
+{% block meta_description %}PLC and DCS programming, control system integration, SCADA deployment, loop checking and process optimisation.{% endblock %}
+{% block page_banner_title %}Electrical Engineering and Instrumentation{% endblock %}
+{% block page_banner_parent %}<span>/</span><a href="{% url 'services' %}">Services</a>{% endblock %}
+{% block page_banner_breadcrumb %}Electrical Engineering and Instrumentation{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-layout">
+        <article class="detail-main">
+            <p>
+                Smarter control means safer, more efficient operations. ecoASSET
+                programs, integrates and deploys the control systems that help
+                you monitor and optimise your processes with confidence.
+            </p>
+            <img
+                class="detail-image"
+                src="{% static 'images/04_electrical_engineering.webp' %}"
+                alt="Industrial robotic arm on a manufacturing line"
+                loading="lazy"
+            />
+            <section class="detail-group">
+                <h2>Electrical Engineering</h2>
+                <ul>
+                    <li>Power system design, installation and testing</li>
+                    <li>
+                        Cathodic protection system installation and maintenance
+                    </li>
+                    <li>
+                        Functionality tests of electrical bonding and grounding
+                        systems
+                    </li>
+                    <li>
+                        Functionality tests of Ground Fault and Arc Fault
+                        Circuit Interrupters
+                    </li>
+                </ul>
+            </section>
+
+            <section class="detail-group">
+                <h2>Instrumentation</h2>
+                <ul>
+                    <li>PLC and DCS programming</li>
+                    <li>Control system integration</li>
+                    <li>SCADA deployment</li>
+                    <li>Process optimisation for improved efficiency</li>
+                    <li>Loop checking</li>
+                </ul>
+            </section>
+            {% include "core/partials/why-ecoasset.html" %}
+        </article>
+        {% include "core/partials/detail-sidebar.html" %}
+    </div>
+</section>
+{% endblock %}

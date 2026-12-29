@@ -1,0 +1,113 @@
+{% extends "core/base.html" %}
+{% block title %}Request a Quote | ecoASSET Engineering{% endblock %}
+{% block meta_description %}Tell us about your inspection, engineering, QHSE or ESG needs and receive a response from ecoASSET Engineering.{% endblock %}
+{% block page_banner_title %}Request a Quote{% endblock %}
+{% block page_banner_breadcrumb %}Request a Quote{% endblock %}
+{% block content %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="form-layout">
+            <div class="form-panel">
+                <div class="quote-form-intro">
+                    <p class="eyebrow">Project enquiry</p>
+                    <h2>Tell us what you need</h2>
+                    <p>Tell us about your project and we will respond with the right solution.</p>
+                </div>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="{{ form.name.id_for_label }}">Full name{% if form.name.field.required %} *{% endif %}</label>
+                            {{ form.name }}
+                            {% for error in form.name.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ form.company.id_for_label }}">Company{% if form.company.field.required %} *{% endif %}</label>
+                            {{ form.company }}
+                            {% for error in form.company.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ form.email.id_for_label }}">Email{% if form.email.field.required %} *{% endif %}</label>
+                            {{ form.email }}
+                            {% for error in form.email.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ form.phone.id_for_label }}">Phone / WhatsApp{% if form.phone.field.required %} *{% endif %}</label>
+                            {{ form.phone }}
+                            {% for error in form.phone.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ form.service.id_for_label }}">Service needed{% if form.service.field.required %} *{% endif %}</label>
+                            {{ form.service }}
+                            {% for error in form.service.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="{{ form.industry.id_for_label }}">Industry{% if form.industry.field.required %} *{% endif %}</label>
+                            {{ form.industry }}
+                            {% for error in form.industry.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field field-full">
+                            <label for="{{ form.details.id_for_label }}">Project details{% if form.details.field.required %} *{% endif %}</label>
+                            {{ form.details }}
+                            {% for error in form.details.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="field field-full">
+                            <label for="{{ form.attachment.id_for_label }}">Attach a file (optional){% if form.attachment.field.required %} *{% endif %}</label>
+                            {{ form.attachment }}
+                            {% for error in form.attachment.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}
+                            <small>PDF, DOCX or image, up to 10 MB</small>
+                        </div>
+                        <div class="field field-full">
+                            <button class="button button-green" type="submit">
+                                Send Request <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="privacy-note">
+                        We use your details only to respond to your enquiry.
+                        <span
+                            >Privacy policy information will be provided before
+                            launch.</span
+                        >
+                    </p>
+                    {% if form.errors %}
+                        <p class="form-status" role="alert">
+                            Please correct the errors shown above and submit the request again.
+                        </p>
+                    {% elif request.GET.submitted == '1' %}
+                        <p class="form-status form-status-success" role="status">
+                            Thank you. Your request has been submitted and our team will get back to you.
+                        </p>
+                    {% endif %}
+                </form>
+            </div>
+            <aside class="form-aside">
+                <div class="aside-card">
+                    <h2>What happens next</h2>
+                    <ul>
+                        <li>We review your request</li>
+                        <li>An engineer considers your needs</li>
+                        <li>Our team responds with a proposed way forward</li>
+                    </ul>
+                </div>
+                <div class="aside-card">
+                    <h2>Prefer to talk?</h2>
+                    <ul>
+                        <li>
+                            <a href="tel:+233505702230"
+                                >Call +233 50 570 2230</a
+                            >
+                        </li>
+                        <li>
+                            <a href="mailto:info@ecoasseteng.com"
+                                >Email info@ecoasseteng.com</a
+                            >
+                        </li>
+                        <li>Our engineers are ready to help.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

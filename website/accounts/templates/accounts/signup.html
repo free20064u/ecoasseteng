@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+
+{% block title %}Create Account | ecoASSET Engineering{% endblock %}
+{% block meta_description %}Create an ecoASSET Engineering account.{% endblock %}
+{% block page_banner %}{% endblock %}
+{% block content %}
+<section class="section section-soft account-section">
+    <div class="container account-layout">
+        <div class="account-card">
+            <p class="eyebrow">Join ecoASSET</p>
+            <h1>Create an account</h1>
+            <p>Register with your email address and set a secure password.</p>
+            <form class="account-form" method="post">
+                {% csrf_token %}
+                {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+                {% for field in form %}
+                    <div class="field">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}{{ field.errors }}{% endif %}
+                    </div>
+                {% endfor %}
+                <div class="account-actions">
+                    <button class="button button-green" type="submit">Create account</button>
+                    <a class="account-link" href="{% url 'accounts:login' %}">Already registered?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

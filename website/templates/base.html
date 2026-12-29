@@ -1,0 +1,160 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EcoASSET Engineering | Engineering Excellence{% endblock %}</title>
+
+    <meta name="description"
+          content="{% block meta_description %}EcoASSET Engineering provides asset integrity, mechanical and electrical engineering, QHSE/ESG and procurement solutions.{% endblock %}">
+
+    <!-- Bootstrap CSS -->
+    <link href="{% static "css/bootstrap.min.css" %}" rel="stylesheet">
+
+    <!--Bootstrap icons-->
+    <link href="{% static "css/bootstrap-icons.min.css" %}" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark eco-navbar">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="/">
+                    EcoASSET
+                    <span class="brand-highlight">Engineering</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">About Us</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                Services
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Asset Integrity</a></li>
+                                <li><a class="dropdown-item" href="#">Mechanical Engineering</a></li>
+                                <li><a class="dropdown-item" href="#">Electrical Engineering</a></li>
+                                <li><a class="dropdown-item" href="#">Instrumentation & Automation</a></li>
+                                <li><a class="dropdown-item" href="#">QHSE & ESG</a></li>
+                                <li><a class="dropdown-item" href="#">Procurement</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Industries We Serve</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Contact Us</a>
+                        </li>
+
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn btn-eco" href="#">
+                                Request a Quote
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Website Footer -->
+    <footer class="eco-footer">
+        <div class="container py-5">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+                    <h4>EcoASSET Engineering</h4>
+                    <p>
+                        Engineering Excellence. Sustainable Assets.
+                    </p>
+                    <p>
+                        Quality | Reliability | Sustainability
+                    </p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Contact Information</h5>
+                    <p>Phone: +233 50 570 2230</p>
+                    <p>Email: info@ecoasseteng.com</p>
+                    <p>Website: www.ecoasseteng.com</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+                <p class="mb-0">
+                    &copy; {% now "Y" %} EcoASSET Engineering.
+                    All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="{% static "js/bootstrap.bundle.min.js" %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
+

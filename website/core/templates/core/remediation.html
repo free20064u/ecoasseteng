@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Soil &amp; Water Remediation Services | ecoASSET Engineering{% endblock %}
+{% block meta_description %}Contaminated soil and water remediation solutions from ecoASSET Engineering, backed by environmental risk and impact assessment.{% endblock %}
+{% block page_banner_title %}Remediation Solutions{% endblock %}
+{% block page_banner_parent %}<span>/</span><a href="{% url 'services' %}">Services</a>{% endblock %}
+{% block page_banner_breadcrumb %}Remediation Solutions{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-layout">
+        <article class="detail-main">
+            <p>
+                Contamination puts people, communities and your licence to
+                operate at risk. ecoASSET provides remediation solutions to
+                restore affected land and water, supported by our environmental
+                risk and impact assessment expertise.
+            </p>
+            <img
+                class="detail-image"
+                src="{% static 'images/08_remediation.webp' %}"
+                alt="Water treatment tanks at a wastewater facility"
+                loading="lazy"
+            />
+            <section class="detail-group">
+                <h2>What we do</h2>
+                <ul>
+                    <li>Contaminated soil remediation</li>
+                    <li>Contaminated water remediation</li>
+                </ul>
+            </section>
+            {% include "core/partials/why-ecoasset.html" %}
+        </article>
+        {% include "core/partials/detail-sidebar.html" %}
+    </div>
+</section>
+{% endblock %}

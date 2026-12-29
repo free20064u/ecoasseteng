@@ -1,0 +1,194 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#382958">
+    <title>Quote from {{ quote.name }} | ecoASSET Engineering</title>
+    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" alt="">
+                <span>ecoASSET <small>ENGINEERING</small></span>
+            </a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav class="sidebar-nav" aria-label="Dashboard navigation">
+                <a class="sidebar-link" href="{% url 'dashboard:dashboard' %}">
+                    <span class="nav-icon" aria-hidden="true">▦</span> Overview
+                </a>
+                <a class="sidebar-link is-active" href="{% url 'dashboard:dashboard' %}#quote-requests" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">▤</span> Quote requests
+                    {% if quote.status == 'New' %}<span class="nav-count">New</span>{% endif %}
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <span class="help-mark" aria-hidden="true">?</span>
+                    <strong>Need a hand?</strong>
+                    <p>Contact the team if you need help with a request.</p>
+                    <a href="mailto:info@ecoasseteng.com">Get in touch <span aria-hidden="true">→</span></a>
+                </div>
+                <a class="back-to-site" href="{% url 'home' %}"><span aria-hidden="true">↗</span> View website</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="breadcrumb">
+                    <a href="{% url 'dashboard:dashboard' %}">Workspace</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{% url 'dashboard:dashboard' %}#quote-requests">Quote requests</a>
+                    <span aria-hidden="true">/</span>
+                    <strong>Request details</strong>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-avatar" aria-hidden="true">{{ request.user.email|first|upper }}</span>
+                    <div class="user-info"><strong>{{ request.user.get_full_name|default:request.user.email }}</strong><small>Administrator</small></div>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button class="logout-button" type="submit" aria-label="Log out">↪</button>
+                    </form>
+                </div>
+            </header>
+
+            <div class="dashboard-content detail-content">
+                {% if messages %}
+                    <div class="dashboard-messages">
+                        {% for message in messages %}
+                            <p class="dashboard-message{% if message.tags %} is-{{ message.tags }}{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <a class="detail-back" href="{% url 'dashboard:dashboard' %}#quote-requests">← Back to quote requests</a>
+                <section class="detail-heading">
+                    <div>
+                        <p class="eyebrow">CLIENT ENQUIRY · {{ quote.created_at|date:"M j, Y" }}</p>
+                        <h1>Quote request details</h1>
+                        <p>Review the client's project information and reply to their request.</p>
+                    </div>
+                    <span class="status-badge{% if quote.status == 'New' %} status-new{% elif quote.status == 'In Progress' %} status-progress{% else %} status-closed{% endif %}">
+                        <span aria-hidden="true"></span>{{ quote.status }}
+                    </span>
+                </section>
+
+                {% if email_backend_is_console %}
+                    <div class="email-notice" role="status">
+                        <strong>Email delivery is not configured.</strong>
+                        Replies sent from this dashboard currently go to Django's console, not to the client. Configure a production email backend to deliver them. The email-app draft below can still be sent from your own email account.
+                    </div>
+                {% endif %}
+
+                <div class="detail-layout">
+                    <div class="detail-primary">
+                        <section class="detail-card">
+                            <div class="detail-card-heading">
+                                <div><span class="section-icon" aria-hidden="true">♙</span><h2>Client information</h2></div>
+                                <a class="text-action" href="mailto:{{ quote.email }}">Email client ↗</a>
+                            </div>
+                            <dl class="client-info-grid">
+                                <div><dt>Full name</dt><dd>{{ quote.name }}</dd></div>
+                                <div><dt>Company</dt><dd>{{ quote.company|default:"Not provided" }}</dd></div>
+                                <div><dt>Email address</dt><dd><a href="mailto:{{ quote.email }}">{{ quote.email }}</a></dd></div>
+                                <div><dt>Phone / WhatsApp</dt><dd>{% if quote.phone %}<a href="tel:{{ quote.phone }}">{{ quote.phone }}</a>{% else %}Not provided{% endif %}</dd></div>
+                            </dl>
+                        </section>
+
+                        <section class="detail-card">
+                            <div class="detail-card-heading">
+                                <div><span class="section-icon section-icon-green" aria-hidden="true">▤</span><h2>Project request</h2></div>
+                            </div>
+                            <dl class="project-info-grid">
+                                <div><dt>Service requested</dt><dd>{{ quote.service|default:"Not specified" }}</dd></div>
+                                <div><dt>Industry</dt><dd>{{ quote.industry|default:"Not specified" }}</dd></div>
+                                <div><dt>Submitted</dt><dd>{{ quote.created_at|date:"F j, Y · g:i A" }}</dd></div>
+                            </dl>
+                            <div class="request-description">
+                                <h3>Project details from client</h3>
+                                <p>{{ quote.details|linebreaksbr }}</p>
+                            </div>
+                            {% if quote.attachment %}
+                                <a class="attachment-download" href="{% url 'dashboard:quote_attachment' quote.pk %}">
+                                    <span aria-hidden="true">↗</span>
+                                    <span><strong>View or download attachment</strong><small>Open the file submitted with this request</small></span>
+                                </a>
+                            {% endif %}
+                        </section>
+
+                        <section class="detail-card reply-card" id="reply">
+                            <div class="detail-card-heading">
+                                <div><span class="section-icon section-icon-blue" aria-hidden="true">↗</span><h2>Reply to this request</h2></div>
+                            </div>
+                            <p class="reply-intro">Choose to send a reply using the configured dashboard email service, or open a draft in your own email app.</p>
+
+                            <div class="reply-email-draft">
+                                <div>
+                                    <strong>Reply from your email app</strong>
+                                    <p>Opens a draft addressed to {{ quote.email }}.</p>
+                                </div>
+                                <a class="button button-outline" href="mailto:{{ quote.email|urlencode }}?subject={{ draft_subject|urlencode }}&amp;body={{ draft_message|urlencode }}">Open email draft <span aria-hidden="true">↗</span></a>
+                            </div>
+
+                            <div class="reply-divider"><span>OR SEND FROM DASHBOARD</span></div>
+                            <form method="post" class="reply-form">
+                                {% csrf_token %}
+                                {% if form.non_field_errors %}
+                                    <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+                                {% endif %}
+                                <div class="reply-field">
+                                    <label for="{{ form.subject.id_for_label }}">Subject</label>
+                                    {{ form.subject }}
+                                    {% for error in form.subject.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                </div>
+                                <div class="reply-field">
+                                    <label for="{{ form.message.id_for_label }}">Your message</label>
+                                    {{ form.message }}
+                                    {% for error in form.message.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                </div>
+                                <div class="reply-submit-row">
+                                    <span>Sent to {{ quote.email }} from the configured business email address.</span>
+                                    <button class="button button-primary" type="submit">Send reply <span aria-hidden="true">→</span></button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+
+                    <aside class="detail-secondary">
+                        <section class="detail-card status-card">
+                            <div class="detail-card-heading">
+                                <div><span class="section-icon section-icon-amber" aria-hidden="true">◷</span><h2>Request status</h2></div>
+                            </div>
+                            <p>Update the request as your team follows up.</p>
+                            <form class="detail-status-form" method="post" action="{% url 'dashboard:update_status' quote.pk %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+                                <label for="detail-status">Current status</label>
+                                <select id="detail-status" name="status">
+                                    {% for status_value,status_label in statuses %}
+                                        <option value="{{ status_value }}"{% if quote.status == status_value %} selected{% endif %}>{{ status_label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="button button-primary" type="submit">Update status</button>
+                            </form>
+                        </section>
+                        <section class="detail-card next-steps-card">
+                            <h2>Suggested next steps</h2>
+                            <ol>
+                                <li>Review the scope and any attached documents.</li>
+                                <li>Reply to confirm receipt or request any missing information.</li>
+                                <li>Update the status as the enquiry moves forward.</li>
+                            </ol>
+                        </section>
+                    </aside>
+                </div>
+                <footer class="dashboard-footer"><span>ecoASSET Engineering · Quality. Reliability. Sustainability.</span><a href="{% url 'dashboard:dashboard' %}#quote-requests">All quote requests</a></footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

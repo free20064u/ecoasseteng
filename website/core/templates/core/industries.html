@@ -1,0 +1,88 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Industries We Serve | Oil &amp; Gas, Manufacturing, Shipping, Construction{% endblock %}
+{% block meta_description %}ecoASSET Engineering supports oil and gas, manufacturing, shipping and logistics and construction clients with engineering, QHSE and ESG solutions.{% endblock %}
+{% block page_banner_title %}Industries We Serve{% endblock %}
+{% block page_banner_breadcrumb %}Industries We Serve{% endblock %}
+{% block content %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="intro-copy">
+            <p>
+                We have successfully guided numerous organisations through
+                complex compliance, engineering, QHSE and reporting challenges.
+            </p>
+        </div>
+
+        <div class="industry-detail-grid">
+            <article class="industry-detail-card">
+                <img
+                    src="{% static 'images/01_hero_industrial_facility.webp' %}"
+                    alt="Oil and Gas"
+                    loading="lazy"
+                />
+                <div class="industry-detail-copy">
+                    <h2>Oil and Gas</h2>
+                    <p>
+                        Tank and piping inspections, corrosion control,
+                        hazardous area classification, HAZOP studies and
+                        safety-critical equipment management.
+                    </p>
+                </div>
+            </article>
+            <article class="industry-detail-card">
+                <img
+                    src="{% static 'images/manufacturing.jpg' %}"
+                    alt="Manufacturing"
+                    loading="lazy"
+                />
+                <div class="industry-detail-copy">
+                    <h2>Manufacturing</h2>
+                    <p>
+                        Predictive maintenance, reliability improvement,
+                        automation, management system audits and ESG reporting.
+                    </p>
+                </div>
+            </article>
+            <article class="industry-detail-card">
+                <img
+                    src="{% static 'images/09_shipping_logistics.webp' %}"
+                    alt="Shipping and Logistics"
+                    loading="lazy"
+                />
+                <div class="industry-detail-copy">
+                    <h2>Shipping and Logistics</h2>
+                    <p>
+                        Corrosion protection, equipment inspection, safety
+                        compliance and sustainability reporting.
+                    </p>
+                </div>
+            </article>
+            <article class="industry-detail-card">
+                <img
+                    src="{% static 'images/construction.jpg' %}"
+                    alt="Construction"
+                    loading="lazy"
+                />
+                <div class="industry-detail-copy">
+                    <h2>Construction</h2>
+                    <p>
+                        Electrical installation and testing, procurement of
+                        safety and fire equipment, QHSE support and
+                        environmental impact assessment.
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <p class="closing-note">
+            Working in another sector? Our team adapts to your needs.
+        </p>
+        <div class="center-action">
+            <a class="button button-green" href="{% url 'contact' %}"
+                >Talk to Us</a
+            >
+        </div>
+    </div>
+</section>
+{% endblock %}

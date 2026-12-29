@@ -1,0 +1,109 @@
+{% extends "core/base.html" %}
+{% block title %}Contact ecoASSET Engineering | +233 50 570 2230{% endblock %}
+{% block meta_description %}Contact ecoASSET Engineering to request a quote or speak with our engineers. Call +233 50 570 2230 or email info@ecoasseteng.com.{% endblock %}
+{% block page_banner_title %}Contact Us{% endblock %}
+{% block page_banner_breadcrumbs %}{% endblock %}
+{% block content %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="intro-copy">
+            <p>
+                Speak with our engineers about your asset integrity,
+                engineering, QHSE or ESG needs.
+            </p>
+        </div>
+
+        <div class="contact-cards">
+            <div class="contact-card">
+                <span class="round-icon" aria-hidden="true">☎</span>
+                <div>
+                    <strong>Phone</strong
+                    ><a href="tel:+233505702230">+233 50 570 2230</a>
+                </div>
+            </div>
+            <div class="contact-card">
+                <span class="round-icon" aria-hidden="true">@</span>
+                <div>
+                    <strong>Email</strong
+                    ><a href="mailto:info@ecoasseteng.com"
+                        >info@ecoasseteng.com</a
+                    >
+                </div>
+            </div>
+            <div class="contact-card">
+                <span class="round-icon" aria-hidden="true">⌖</span>
+                <div>
+                    <strong>Digital address</strong><span>GN-0793-5017</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-layout">
+            <div class="form-panel">
+                <h2>Send us a message</h2>
+                <form data-inquiry-form>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="contact-name">Name *</label
+                            ><input
+                                id="contact-name"
+                                name="name"
+                                autocomplete="name"
+                                required
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="contact-email">Email *</label
+                            ><input
+                                id="contact-email"
+                                name="email"
+                                type="email"
+                                autocomplete="email"
+                                required
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="contact-phone">Phone</label
+                            ><input
+                                id="contact-phone"
+                                name="phone"
+                                type="tel"
+                                autocomplete="tel"
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="contact-subject">Subject</label
+                            ><input id="contact-subject" name="subject" />
+                        </div>
+                        <div class="field field-full">
+                            <label for="contact-message">Message *</label
+                            ><textarea
+                                id="contact-message"
+                                name="message"
+                                required
+                            ></textarea>
+                        </div>
+                        <div class="field field-full">
+                            <button class="button button-purple" type="submit">
+                                Send Message <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="form-status" role="status" hidden></p>
+                </form>
+            </div>
+
+            <div class="map-placeholder">
+                <iframe
+                    title="Map showing ecoASSET Engineering at GhanaPost GPS address GN-0793-5017"
+                    src="https://www.google.com/maps?q=tema&amp;output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                >
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

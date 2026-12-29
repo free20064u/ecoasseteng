@@ -1,0 +1,123 @@
+{% extends "core/base.html" %} 
+{% load static %} 
+{% block title %}About ecoASSET Engineering | Engineering &amp; Sustainability Partner{% endblock %} 
+{% block meta_description %}Meet ecoASSET Engineering: experienced petroleum, mechanical, electrical, pipeline and corrosion-control engineers with QHSE and ESG specialists.{% endblock %} 
+{% block page_banner_title %}About ecoASSET Engineering{% endblock %} {% block page_banner_breadcrumb %}About ecoASSET
+Engineering{% endblock %} {% block content %}
+<section class="section">
+    <div class="container about-identity">
+        <div>
+            <p class="eyebrow">Our identity</p>
+            <h2>Your strategic partner in engineering excellence</h2>
+            <p>
+                We are not just ecoASSET Engineering, but your strategic partner
+                in achieving engineering and sustainability excellence.
+            </p>
+            <p>
+                Our key team is made up of astute and seasoned petroleum,
+                mechanical, electrical, pipeline and corrosion-control engineers
+                and inspectors, including senior QHSE and ESG professionals.
+            </p>
+        </div>
+        <img
+            src="{% static 'images/12_engineering_team.webp' %}"
+            alt="Engineering professionals discussing work at an industrial site"
+            loading="lazy"
+        />
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">How we work</p>
+            <h2>Our Approach</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div class="approach-grid">
+            <article class="approach-card">
+                <span class="round-icon" aria-hidden="true">01</span>
+                <h3>Unparalleled expertise</h3>
+                <p>
+                    Specialists across engineering, inspection, safety and
+                    sustainability under one roof.
+                </p>
+            </article>
+            <article class="approach-card">
+                <span class="round-icon" aria-hidden="true">02</span>
+                <h3>Holistic and integrated solutions</h3>
+                <p>One partner for the full life of your asset.</p>
+            </article>
+            <article class="approach-card">
+                <span class="round-icon" aria-hidden="true">03</span>
+                <h3>Focus on global standards</h3>
+                <p>Our work follows recognised international standards.</p>
+            </article>
+            <article class="approach-card">
+                <span class="round-icon" aria-hidden="true">04</span>
+                <h3>Customisation and flexibility</h3>
+                <p>Solutions shaped around your operation, goals and budget.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">What guides us</p>
+            <h2>Our Values</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div class="values-grid">
+            <article class="value-card">
+                <h3>Respect</h3>
+                <p>
+                    We respect all people: clients, colleagues, communities and
+                    the environment.
+                </p>
+            </article>
+            <article class="value-card">
+                <h3>Responsible</h3>
+                <p>
+                    We take responsibility for our actions and the results we
+                    deliver.
+                </p>
+            </article>
+            <article class="value-card">
+                <h3>Resilient</h3>
+                <p>We adapt and stay strong in an evolving environment.</p>
+            </article>
+            <article class="value-card">
+                <h3>Responsive</h3>
+                <p>
+                    We respond to the needs and expectations of every interested
+                    party.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Organization structure</p>
+            <h2>Leadership and management</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div>
+            <img src="{% static "images/organogram.jpg" %}" alt="">
+        </div>
+        <p class="closing-note">
+            Let us help you protect your assets and meet your sustainability
+            goals.
+        </p>
+        <div class="center-action">
+            <a class="button button-green" href="{% url 'contact' %}"
+                >Contact Our Team</a
+            >
+        </div>
+    </div>
+</section>
+{% endblock %}

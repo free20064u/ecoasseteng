@@ -1,0 +1,41 @@
+Photography sources
+
+These locally optimized WebP files are sourced from Unsplash. Attribution is
+not required by the Unsplash License; the following credits are provided as a
+courtesy.
+
+01_hero_industrial_facility.webp - Johan Putter
+https://unsplash.com/photos/9-VW4kIKVhU
+
+02_asset_integrity.webp - Ricardo Gomez Angel
+https://unsplash.com/photos/41X6FwTwPh4
+
+03_mechanical_engineering.webp - Rafael Juarez
+https://unsplash.com/photos/hTUdXgbhd3o
+
+04_electrical_engineering.webp - Toolmash Expo
+https://unsplash.com/photos/PkHf7BUWbtk
+
+05_instrumentation_automation.webp - Homa Appliances
+https://unsplash.com/photos/sz1CHL7Pky0
+
+06_qhse_esg.webp - Bernd Dittrich
+https://unsplash.com/photos/gFud7-XmQvk
+
+07_procurement.webp
+https://images.unsplash.com/photo-1592085198739-ffcad7f36b54
+
+08_remediation.webp - Ivan Bandura
+https://unsplash.com/photos/6wSevhW1Dzc
+
+09_shipping_logistics.webp
+https://images.unsplash.com/photo-1605745341112-85968b19335b
+
+10_manufacturing.webp - Remy Gieling
+https://unsplash.com/photos/KP6XQIEjjPA
+
+11_construction.webp - Wasif Ali
+https://unsplash.com/photos/fBtNXtM4o3k
+
+12_engineering_team.webp - ThisisEngineering
+https://unsplash.com/photos/vEoMKBdUIzs

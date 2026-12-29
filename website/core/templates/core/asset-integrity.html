@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Asset Integrity &amp; Corrosion Control Services | ecoASSET Engineering{% endblock %}
+{% block meta_description %}API tank and piping inspections, NDT, corrosion assessment, industrial coatings and asset integrity management to extend the life of critical assets.{% endblock %}
+{% block page_banner_title %}Asset Integrity{% endblock %}
+{% block page_banner_parent %}<span>/</span><a href="{% url 'services' %}">Services</a>{% endblock %}
+{% block page_banner_breadcrumb %}Asset Integrity{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-layout">
+        <article class="detail-main">
+            <p>
+                We excel at protecting, maintaining and extending the life of
+                critical assets that matter the most. Our inspectors and
+                corrosion-control engineers help you find problems early, repair
+                them properly and keep your equipment safe and productive for
+                longer.
+            </p>
+            <img
+                class="detail-image"
+                src="{% static 'images/assert-rusty.jpg' %}"
+                alt="Industrial piping and valves for asset integrity"
+                loading="lazy"
+            />
+
+            <section class="detail-group">
+                <h2>Corrosion Control and Coating</h2>
+                <ul>
+                    <li>Flange protection systems</li>
+                    <li>Corrosion assessment audits</li>
+                    <li>Surface seam joint crack repairs</li>
+                    <li>Industrial painting and specialised coatings</li>
+                    <li>Tube-hole sealing in pipelines and equipment</li>
+                    <li>Sand and grit blasting and protective spraying</li>
+                </ul>
+            </section>
+
+            <section class="detail-group">
+                <h2>Inspection, Testing and Management</h2>
+                <ul>
+                    <li>API tank inspections</li>
+                    <li>API piping inspections</li>
+                    <li>Pipeline defect assessments</li>
+                    <li>Vibration analysis and monitoring</li>
+                    <li>Asset integrity management systems</li>
+                    <li>
+                        Non-destructive testing (NDT) services: MPI, UT, DPT, RT
+                        and more
+                    </li>
+                </ul>
+            </section>
+            {% include "core/partials/why-ecoasset.html" %}
+            
+        </article>
+        {% include "core/partials/detail-sidebar.html" %}
+    </div>
+</section>
+{% endblock %}

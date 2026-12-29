@@ -1,0 +1,256 @@
+{% extends "core/base.html" %}
+{% load static %} 
+{% block page_banner %}{% endblock %} 
+{% block content %}
+<section class="hero">
+    <img
+        class="hero-photo"
+        src="{% static 'images/01_hero_industrial_facility.webp' %}"
+        alt="Oil refinery and industrial processing facility"
+    />
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow">Quality | Reliability | Sustainability</p>
+            <h1>Engineering Excellence. <span>Sustainable Results.</span></h1>
+            <p>
+                ecoASSET Engineering protects and extends the life of your most
+                critical assets, and helps your organisation meet engineering,
+                safety and sustainability standards with confidence.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-outline" style="border-color: #4a8f3c" href="{% url 'services' %}"
+                    >Explore Our Services</a
+                >
+            </div>
+        </div>
+    </div>
+</section>
+<section class="values-strip container" aria-label="Our values">
+    <div class="value-item">
+        <span class="round-icon" aria-hidden="true">✓</span>
+        <div>
+            <strong>Quality</strong>
+            <span>Solutions engineered to last and to build trust.</span>
+        </div>
+    </div>
+    <div class="value-item">
+        <span class="round-icon" aria-hidden="true">↗</span>
+        <div>
+            <strong>Reliability</strong>
+            <span>Industry-proven expertise and a methodical approach.</span>
+        </div>
+    </div>
+    <div class="value-item">
+        <span class="round-icon" aria-hidden="true">✳</span>
+        <div>
+            <strong>Sustainability</strong>
+            <span>Life-cycle thinking built into everything we deliver.</span>
+        </div>
+    </div>
+</section>
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Integrated solutions</p>
+            <h2>Integrated Engineering and Sustainability Services</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div class="services-grid">
+            <a class="service-card" href="{% url 'asset_integrity' %}">
+                <div class="card-top">
+                    <span class="round-icon" aria-hidden="true">01</span>
+                    <h3>Asset Integrity</h3>
+                </div>
+                <p>
+                    Protecting, maintaining and extending the life of the assets
+                    that matter most.
+                </p>
+                <span class="text-link">Learn more <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="service-card" href="{% url 'mechanical_electrical' %}">
+                <div class="card-top">
+                    <span class="round-icon" aria-hidden="true">02</span>
+                    <h3>Mechanical Engineering</h3>
+                </div>
+                <p>
+                    Installation, commissioning, maintenance and power systems,
+                    delivered on time and to specification.
+                </p>
+                <span class="text-link">Learn more <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="service-card" href="{% url 'instrumentation_automation' %}">
+                <div class="card-top">
+                    <span class="round-icon" aria-hidden="true">03</span>
+                    <h3>Electrical Engineering and Instrumentation</h3>
+                </div>
+                <p>
+                    PLC, DCS and SCADA solutions for safer, more efficient
+                    operations.
+                </p>
+                <span class="text-link">Learn more <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="service-card" href="{% url 'qhse_esg' %}">
+                <div class="card-top">
+                    <span class="round-icon" aria-hidden="true">04</span>
+                    <h3>QHSE and ESG Services</h3>
+                </div>
+                <p>
+                    Risk studies, audits, training and sustainability reporting
+                    that build trust.
+                </p>
+                <span class="text-link">Learn more <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="service-card" href="{% url 'remediation' %}">
+                <div class="card-top">
+                    <span class="round-icon" aria-hidden="true">05</span>
+                    <h3>Remediation Solutions</h3>
+                </div>
+                <p>Restoring contaminated soil and water.</p>
+                <span class="text-link">Learn more <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="service-card" href="{% url 'procurement' %}">
+                <div class="card-top">
+                    <span class="round-icon" aria-hidden="true">06</span>
+                    <h3>Procurement</h3>
+                </div>
+                <p>
+                    The right equipment and tools, sourced to industry
+                    standards.
+                </p>
+                <span class="text-link">Learn more <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container about-teaser">
+        <div class="about-copy">
+            <p class="eyebrow">A strategic partner</p>
+            <h2>
+                Your strategic partner in engineering and sustainability
+                excellence
+            </h2>
+            <span class="heading-rule" style="margin-left: 0"></span>
+            <p>
+                We are not just an engineering contractor. Our team brings
+                together seasoned petroleum, mechanical, electrical, pipeline
+                and corrosion-control engineers and inspectors, alongside senior
+                QHSE and ESG professionals, to give you holistic, integrated
+                solutions.
+            </p>
+            <a class="button button-outline" href="{% url 'about' %}"
+                >About ecoASSET <span aria-hidden="true">→</span></a
+            >
+        </div>
+        <div class="about-photo-wrap">
+            <img
+                class="about-photo"
+                src="{% static 'images/12_engineering_team.webp' %}"
+                alt="Engineering professionals discussing work at an industrial site"
+                loading="lazy"
+            />
+        </div>
+    </div>
+</section>
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">The ecoASSET difference</p>
+            <h2>Why choose ecoASSET</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div class="benefit-grid">
+            <div class="benefit">
+                <span class="round-icon" aria-hidden="true">✓</span>
+                <span>Solutions engineered to last</span>
+            </div>
+            <div class="benefit">
+                <span class="round-icon" aria-hidden="true">✓</span>
+                <span>Adherence to your budget and goals</span>
+            </div>
+            <div class="benefit">
+                <span class="round-icon" aria-hidden="true">✓</span>
+                <span>Life-cycle thinking in every project</span>
+            </div>
+            <div class="benefit">
+                <span class="round-icon" aria-hidden="true">✓</span>
+                <span>Industry-proven expertise</span>
+            </div>
+            <div class="benefit">
+                <span class="round-icon" aria-hidden="true">✓</span
+                ><span>Strong project management</span>
+            </div>
+            <div class="benefit">
+                <span class="round-icon" aria-hidden="true">✓</span>
+                <span>Compliance with global standards</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Where we work</p>
+            <h2>Industries We Serve</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div class="industry-grid">
+            <a class="industry-card" href="{% url 'industries' %}">
+                <img
+                    src="{% static 'images/01_hero_industrial_facility.webp' %}"
+                    alt=""
+                    loading="lazy"
+                />
+                <h3>Oil and Gas</h3></a
+            >
+            <a class="industry-card" href="{% url 'industries' %}">
+                <img
+                    src="{% static "images/manufacturing.jpg" %}"
+                    alt="Modern manufacturing facility with industrial machinery"
+                    loading="lazy"
+                />
+                <h3>Manufacturing</h3></a
+            >
+            <a class="industry-card" href="{% url 'industries' %}"
+                ><img
+                    src="{% static 'images/09_shipping_logistics.webp' %}"
+                    alt=""
+                    loading="lazy"
+                />
+                <h3>Shipping and Logistics</h3></a
+            >
+            <a class="industry-card" href="{% url 'industries' %}"
+                ><img
+                    src="{% static 'images/construction.jpg' %}"
+                    alt=""
+                    loading="lazy"
+                />
+                <h3>Construction</h3></a
+            >
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Our commitment</p>
+            <h2>Standards We Work To</h2>
+            <span class="heading-rule"></span>
+        </div>
+        <div class="standards-row">
+            <span class="standard">API</span><span class="standard">ISO</span>
+            <span class="standard">NACE</span><span class="standard">ASME</span>
+            <span class="standard">GRI</span><span class="standard">ESRS</span>
+            <span class="standard">CSRD</span><span class="standard">NFPA</span>
+            <span class="standard">IEC</span><span class="standard">ATEX</span>
+            <span class="standard">FM</span><span class="standard">UL</span>
+            <span class="standard">IFRS</span>
+        </div>
+        <p class="standards-note">
+            We work to recognised industry and sustainability standards.
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Engineering, Inspection, QHSE &amp; ESG Services | ecoASSET Engineering{% endblock %}
+{% block meta_description %}Asset integrity, mechanical and electrical engineering, automation, QHSE and ESG, remediation and procurement services from ecoASSET Engineering.{% endblock %}
+{% block page_banner_title %}Our Services{% endblock %}
+{% block page_banner_breadcrumb %}Our Services{% endblock %}
+{% block content %}
+<section class="section section-soft">
+    <div class="container">
+        <div class="intro-copy">
+            <p class="eyebrow">Integrated expertise</p>
+            <p>
+                From protecting critical assets to delivering credible ESG
+                reports, ecoASSET provides integrated engineering and
+                sustainability services designed to keep your operations safe,
+                compliant and productive.
+            </p>
+        </div>
+
+        <div class="overview-service-list">
+            <article class="overview-row">
+                <img
+                    class="overview-image"
+                    src="{% static 'images/assert-rusty.jpg' %}"
+                    alt="Industrial piping and valves for asset integrity"
+                    loading="lazy"
+                />
+                <div class="overview-copy">
+                    <span class="round-icon" aria-hidden="true">01</span>
+                    <h2>Asset Integrity</h2>
+                    <p>
+                        We excel at protecting, maintaining and extending the
+                        life of critical assets that matter the most.
+                    </p>
+                    <a class="text-link" href="{% url 'asset_integrity' %}"
+                        >Learn more <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </article>
+
+            <article class="overview-row">
+                <img
+                    class="overview-image"
+                    src="{% static 'images/03_mechanical_engineering.webp' %}"
+                    alt="Technician operating industrial machinery"
+                    loading="lazy"
+                />
+                <div class="overview-copy">
+                    <span class="round-icon" aria-hidden="true">02</span>
+                    <h2>Mechanical Engineering</h2>
+                    <p>
+                        Timely, quality installation, commissioning and
+                        maintenance services tailored to customer needs.
+                    </p>
+                    <a
+                        class="text-link"
+                        href="{% url 'mechanical_electrical' %}"
+                        >Learn more <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </article>
+
+            <article class="overview-row">
+                <img
+                    class="overview-image"
+                    src="{% static 'images/05_instrumentation_automation.webp' %}"
+                    alt="Industrial robotic arm on a manufacturing line"
+                    loading="lazy"
+                />
+                <div class="overview-copy">
+                    <span class="round-icon" aria-hidden="true">03</span>
+                    <h2>Electrical Engineering and Instrumentation</h2>
+                    <p>
+                        Control systems that help you monitor and optimise
+                        processes with confidence.
+                    </p>
+                    <a
+                        class="text-link"
+                        href="{% url 'instrumentation_automation' %}"
+                        >Learn more <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </article>
+
+            <article class="overview-row">
+                <img
+                    class="overview-image"
+                    src="{% static 'images/06_qhse_esg.webp' %}"
+                    alt="Wind turbines and solar panels in a rural landscape"
+                    loading="lazy"
+                />
+                <div class="overview-copy">
+                    <span class="round-icon" aria-hidden="true">04</span>
+                    <h2>QHSE and ESG Services</h2>
+                    <p>
+                        Solutions that build trust, transparency and relevance
+                        across risk and sustainability reporting.
+                    </p>
+                    <a class="text-link" href="{% url 'qhse_esg' %}"
+                        >Learn more <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </article>
+
+            <article class="overview-row">
+                <img
+                    class="overview-image"
+                    src="{% static 'images/08_remediation.webp' %}"
+                    alt="Water treatment tanks at a wastewater facility"
+                    loading="lazy"
+                />
+                <div class="overview-copy">
+                    <span class="round-icon" aria-hidden="true">05</span>
+                    <h2>Remediation Solutions</h2>
+                    <p>
+                        Restoring contaminated soil and water and protecting
+                        licence to operate.
+                    </p>
+                    <a class="text-link" href="{% url 'remediation' %}"
+                        >Learn more <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </article>
+
+            <article class="overview-row">
+                <img
+                    class="overview-image"
+                    src="{% static 'images/07_procurement.webp' %}"
+                    alt="Shelving and stock in a distribution warehouse"
+                    loading="lazy"
+                />
+                <div class="overview-copy">
+                    <span class="round-icon" aria-hidden="true">06</span>
+                    <h2>Procurement</h2>
+                    <p>
+                        The right equipment and tools, sourced to industry
+                        standards and project goals.
+                    </p>
+                    <a class="text-link" href="{% url 'procurement' %}"
+                        >Learn more <span aria-hidden="true">→</span></a
+                    >
+                </div>
+            </article>
+        </div>
+
+        <p class="closing-note">
+            Not sure which service you need? Describe your challenge and we will
+            recommend the right solution.
+        </p>
+        <div class="center-action">
+            <a class="button button-green" href="{% url 'request_a_quote' %}"
+                >Request a Quote</a
+            >
+        </div>
+    </div>
+</section>
+{% endblock %}
