@@ -1,3 +1,4 @@
+
 """
 Django settings for config project.
 
@@ -8,8 +9,10 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
+
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,14 +23,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# https://docs.djangoproject.com/en/6.1/ref/settings/#debug
+DEBUG = os.getenv('DEBUG', 'true').lower() == 'true'
+
 SECRET_KEY = 'django-insecure-sm!b^d7rj&q3+sr&-9ueof$l6hdo^vj^+kx1i5t01zep28&+*m'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
 
-ALLOWED_HOSTS = ['ecoasseteng.com', 'www.ecoasseteng.com']
+ALLOWED_HOSTS = ['*'] if DEBUG else ['ecoasseteng.com', 'www.ecoasseteng.com']
 
-CSRF_TRUSTED_ORIGINS = ['https://ecoasseteng.com', 'https://www.ecoasseteng.com']
+CSRF_TRUSTED_ORIGINS = ['https://*'] if DEBUG else ['https://ecoasseteng.com', 'https://www.ecoasseteng.com']
 
 
 # Application definition
