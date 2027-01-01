@@ -1,6 +1,25 @@
+from django.http import HttpResponse
+from django.views import View
 from django.views.generic import CreateView, TemplateView
 
-from core.forms import QuoteRequestForm
+from .forms import QuoteRequestForm
+from .models import QuoteRequest
+
+
+class RobotsTxtView(View):
+    '''Serves robots.txt as text/plain for search engines.'''
+
+    def get(self, request):
+        lines = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /admin/',
+            'Disallow: /dashboard/',
+            'Disallow: /accounts/',
+            'Sitemap: https://ecoasseteng.com/sitemap.xml',
+        ]
+        content = '\n'.join(lines) + '\n'
+        return HttpResponse(content, content_type='text/plain')
 
 
 class HomeView(TemplateView):
@@ -28,11 +47,11 @@ class ProjectsView(TemplateView):
 
 
 class RequestAQuoteView(CreateView):
+    model = QuoteRequest
     form_class = QuoteRequestForm
     template_name = 'core/request-a-quote.html'
-
-    def get_success_url(self):
-        return '/request-a-quote.html?submitted=1'
+    success_url = '/request-a-quote.html?submitted=1'
+    
 
 
 class ContactView(TemplateView):

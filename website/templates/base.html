@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +8,25 @@
     <title>{% block title %}EcoASSET Engineering | Engineering Excellence{% endblock %}</title>
 
     <meta name="description"
-          content="{% block meta_description %}EcoASSET Engineering provides asset integrity, mechanical and electrical engineering, QHSE/ESG and procurement solutions.{% endblock %}">
+          content="{% block meta_description %}EcoASSET Engineering provides asset integrity, mechanical and electrical engineering, QHSE/ESG and procurement solutions in Ghana{% endblock %}">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}EcoASSET Engineering{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}EcoASSET Engineering provides engineering and sustainability solutions in Ghana{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="https://ecoasseteng.com{% static 'images/logo.png' %}">
+    <meta property="og:site_name" content="EcoASSET Engineering">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}EcoASSET Engineering{% endblock %}">
+    <meta name="twitter:description"
+          content="{% block twitter_description %}EcoASSET Engineering provides engineering and sustainability solutions in Ghana{% endblock %}">
+    <meta name="twitter:image" content="https://ecoasseteng.com{% static 'images/logo.png' %}">
 
     <!-- Bootstrap CSS -->
     <link href="{% static "css/bootstrap.min.css" %}" rel="stylesheet">
@@ -90,7 +107,6 @@
                         </li>
 
                     </ul>
-
                 </div>
             </div>
         </nav>
@@ -153,8 +169,22 @@
     <!-- Bootstrap JavaScript -->
     <script src="{% static "js/bootstrap.bundle.min.js" %}"></script>
 
-    {% block extra_js %}{% endblock %}
+    {% block extra_js %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "EcoASSET Engineering",
+        "url": "https://ecoasseteng.com",
+        "logo": "https://ecoasseteng.com{% static 'images/logo.png' %}",
+        "telephone": "+233 50 570 2230",
+        "email": "info@ecoasseteng.com",
+        "areaServed": "Ghana"
+    }
+    </script>
+    {% block structured_data %}
+    {% endblock %}
+{% endblock %}
 
 </body>
 </html>
-

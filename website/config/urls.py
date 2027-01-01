@@ -16,10 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.sitemaps.views import sitemap
+from core.sitemaps import StaticViewSitemap
+from core.views import RobotsTxtView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
     path('dashboard/', include('dashboard.urls')),
     path('', include('core.urls')),
+    path('robots.txt', RobotsTxtView.as_view(), name='robots_txt'),
+    path('sitemap.xml', sitemap, {'sitemaps': {'static': StaticViewSitemap}}, name='django_sitemap'),
 ]
